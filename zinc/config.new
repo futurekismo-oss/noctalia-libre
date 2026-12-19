@@ -1,0 +1,159 @@
+# Zinc configuration
+# Changes take effect immediately. Shell, font family and decorations
+# still require a new window.
+# When new settings ship, Zinc writes an updated reference file to
+# config.new next to this file without changing your config.
+config-version = 12
+
+# Shell
+# Command or binary to run, such as "fish" or "/bin/zsh".
+# Leave empty to read your login shell from /etc/passwd.
+shell = ""
+# Run the shell as a login shell by prepending "-" to argv[0].
+login-shell = false
+
+# Terminal identity sent to children and the compositor.
+term = xterm-256color
+title = zinc
+app-id = io.github.mvkweb.zinc
+
+# Window size in character cells (for floating windows; tiling compositors override this)
+# Both Ghostty-style and Foot-style formats are supported:
+# window-width = 80
+# window-height = 24
+# Or combined (columns x rows):
+# window-size = 80x24
+# Startup state: auto, maximized, or fullscreen.
+initial-window-mode = auto
+# Pixel size, when set, wins over the character-cell size above.
+# initial-window-size-pixels = 1280x720
+
+# Fonts
+# Font family name or TTF path. Leave empty to use system Nerd Fonts.
+font-family = ""
+font-size = 12.0
+# Subpixel antialiasing: sharper text on RGB LCD panels. Only applies
+# when background-opacity is 1.0, translucent windows get color fringes.
+font-subpixel = false
+# Draw box-drawing lines and Nerd icons with the Nerd Font fallback
+# face instead of the primary font. Off = primary font. Requires a
+# separate Nerd Font fallback; no effect when the primary is Nerd.
+font-nerd-symbols = false
+# Text blending: native (default) or linear. Linear is gamma-correct and
+# makes light text on dark backgrounds look brighter and bolder.
+alpha-blending = native
+
+# Padding in pixels
+# Normal window padding.
+padding-x = 25
+padding-y = 25
+# Fullscreen and alt-screen padding for terminal apps like Neovim and btop.
+alt-padding-x = 0
+alt-padding-y = 0
+
+# Window decorations
+# Options: auto, none, csd, server.
+# auto uses server decorations on KDE and Sway, and client decorations on GNOME.
+decorations = auto
+
+# Colors (hex format: #RRGGBB)
+background = #0b0f11
+foreground = #dcdccc
+selection-background = #dcdccc
+selection-foreground = #0b0f11
+cursor-color = #dcdccc
+link-color = #8cd0d3
+
+# Color palette (hex format: #RRGGBB). Unset entries keep the
+# built-in palette shown below. Theme-file spellings all work:
+#   regular0-7 / bright0-7   (foot: colors 0-7 and 8-15)
+#   color0-255               (kitty, incl. the 256-color range)
+#   palette = N=#rrggbb      (Ghostty, N = 0-255)
+# Apps may still recolor at runtime (OSC 4); they reset to these
+# values (OSC 104), and editing a key here always takes effect.
+# regular0 = #222222
+# regular1 = #cc9393
+# regular2 = #7f9f7f
+# regular3 = #d0bf8f
+# regular4 = #6ca0a3
+# regular5 = #dc8cc3
+# regular6 = #93e0e3
+# regular7 = #dcdccc
+# bright0 = #666666
+# bright1 = #dca3a3
+# bright2 = #bfebbf
+# bright3 = #f0dfaf
+# bright4 = #8cd0d3
+# bright5 = #fcace3
+# bright6 = #b3ffff
+# bright7 = #ffffff
+
+# Background opacity from 0.0 (transparent) to 1.0 (opaque).
+background-opacity = 0.78
+
+# Cursor
+# Shape options: bar, block, underline.
+cursor-style = bar
+cursor-blink = true
+cursor-thickness = 1.5
+
+# Animation
+# Glide the cursor smoothly to new positions instead of jumping.
+cursor-glide = true
+cursor-glide-ms = 60
+# Overshoot bounce past target cell: 0.0 is smooth glide with no bounce, 1.0 is full bounce.
+cursor-overshoot = 1.0
+# Afterimage trail duration in milliseconds. 0 disables the trail.
+cursor-trail-ms = 0
+# Smooth scroll animation for scrollback jumps.
+smooth-scroll = true
+smooth-scroll-ms = 110
+# Rows scrolled per mouse wheel tick (1 to 100).
+scroll-step = 5
+
+# Selection
+# Set to true to show a 1-cell highlight on a single click before dragging.
+selection-single-cell = false
+
+# Search bar (Ctrl+Shift+F)
+# Show match index numbers on screen.
+find-match-numbers = false
+# Badge digit scale: 1 is small, 2 is medium, 3 is large.
+find-number-scale = 2
+
+# File and directory clicks
+# Command for opening file paths on Ctrl+click.
+# Leave empty to use $EDITOR, then xdg-open.
+# Supports {file}, {line}, and {col} substitutions.
+# Examples:
+# editor-command = "code --goto {file}:{line}:{col}"
+# editor-command = "zed {file}:{line}:{col}"
+editor-command = ""
+# In-terminal editor command executed directly inside the current shell session.
+# Examples:
+# editor-command-terminal = "nvim +{line} {file}"
+# editor-command-terminal = "nano +{line} {file}"
+editor-command-terminal = ""
+# Modifiers for clicking directories: ctrl, shift, ctrl+shift, or off.
+# dir-cd-mod changes directory in the current shell.
+dir-cd-mod = ctrl
+# dir-open-mod opens the directory in your graphical file manager.
+dir-open-mod = shift
+# Run ls automatically after changing directory with a gesture.
+dir-cd-ls = true
+
+# Session Settings
+# Inherit working directory from the last focused Zinc window for new windows.
+# When false (default), new windows start in your launcher's directory (~).
+session-inherit-cwd = false
+
+# Tabs (Ctrl+Shift+T new, Ctrl+Shift+W close, Ctrl+Tab / Ctrl+Shift+Tab
+# or Ctrl+PageDown/PageUp cycle, Alt+1..9 jump, Ctrl+Shift+N new window)
+# Tab bar visibility: auto (show with 2+ tabs), always, never.
+tab-bar = auto
+# New tabs inherit the active tab's working directory (Ghostty-style).
+tab-inherit-cwd = true
+# Confirm before closing a tab or window with a running command.
+tab-close-confirm = true
+# Alt+1..9 jumps to tabs (9 = last). Off keeps Alt+digit for the shell.
+tab-alt-digits = true

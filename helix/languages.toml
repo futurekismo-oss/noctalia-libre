@@ -1,0 +1,116 @@
+# ==========================================
+# LANGUAGE SERVERS
+# ==========================================
+
+[language-server.godot]
+command = "nc"
+args = ["127.0.0.1", "6005"]
+
+[language-server.wakatime]
+command = "wakatime-ls"
+
+[language-server.rust-analyzer]
+command = "rust-analyzer"
+
+# [language-server.rust-analyzer.config]
+# inlayhints.bindingmodehints.enable = false
+# inlayhints.closingbracehints.minlines = 10
+# inlayhints.closurereturntypehints.enable = "with_block"
+# inlayhints.discriminanthints.enable = "fieldless"
+# inlayhints.lifetimeelisionhints.enable = "skip_trivial"
+# inlayhints.typehints.hideclosureinitialization = false
+
+
+[language-server.qmlls]
+command = "qmlls"
+args = ["-E"]
+
+[language-server.qml-language-server]
+command = "qml-language-server"
+
+[language-server.steel-lsp]
+command = "steel-language-server"
+
+
+
+# ==========================================
+# LANGUAGES
+# ==========================================
+
+[[language]]
+name = "gdscript"
+language-servers = ["godot"]
+formatter = { command = "gdformat", args = ["-"] }
+auto-format = true
+
+[[language]]
+name = "rust"
+scope = "source.rust"
+shebangs = ["rust-script", "cargo"]
+roots = ["Cargo.toml", "Cargo.lock"]
+auto-format = true
+formatter = { command = "rustfmt" }
+language-servers = ["rust-analyzer"]
+indent = { tab-width = 4, unit = "    " }
+persistent-diagnostic-sources = ["rustc", "clippy"]
+
+[[language]]
+name = "scheme"
+scope = "source.scheme"
+injection-regex = "scheme"
+file-types = ["scm", "ss", "rkt"]
+comment-token = ";"
+indent = { tab-width = 2, unit = "  " }
+language-servers = [ "steel-lsp" ]
+
+[language.auto-pairs]
+'(' = ')'
+'{' = '}'
+'[' = ']'
+'"' = '"'
+'`' = '`'
+
+[[language]]
+name = "qml"
+language-servers = ["qmlls", "qml-language-server"]
+formatter = { command = "qmlformat", args = ["%{buffer_name}"] }
+auto-format = true
+
+[[language]]
+name = "lua"
+auto-format = true
+formatter = { command = "stylua", args = [ "-" ] }
+
+
+[[language]]
+name = "bash"
+file-types = [
+  "sh",
+  "bash",
+  "zsh",
+  "zshenv",
+  "zlogin",
+  "zlogout",
+  "zprofile",
+  "zshrc",
+  "zsh-theme",
+  { glob = ".zshrc" },
+  { glob = ".zshenv" },
+  { glob = ".zprofile" },
+  { glob = ".zlogin" },
+  { glob = ".zlogout" },
+  { glob = "*.zsh" }
+]
+auto-format = true
+formatter = { command = "shfmt", args = ["-ln", "zsh", "-i", "2"] }
+
+[[language]]
+name = "c"
+language-servers = [ "clangd" ]
+
+[[language]]
+name = "css"
+language-servers = [ "vscode-css-language-server" ]
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "css", "%{buffer_name}"] } 
+

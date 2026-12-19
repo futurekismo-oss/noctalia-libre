@@ -1,4 +1,4 @@
-theme = "catppuccin_mocha"
+theme = "catppuccin_mocha_dark"
 
 [editor]
 line-number = "relative"
@@ -15,6 +15,13 @@ continue-comments = false
 end-of-line-diagnostics = "hint"
 completion-timeout = 5
 completion-trigger-len = 1
+rainbow-brackets = true
+# trim-trailing-whitespace = true
+
+spellcheck = true
+sticky-scroll = true
+# sidebar = true
+modern-ui = true
 
 [editor.soft-wrap]
 enable = true
@@ -45,11 +52,13 @@ display-color-swatches = true
 display-progress-messages = true
 snippets = true
 
-
 [editor.indent-guides]
 render = true
-character = "⸽"
+# character = "|"
 skip-levels = 1
+rainbow = true
+scope = true
+animate = false
 
 [editor.whitespace]
 render = "none"
@@ -64,5 +73,6 @@ cursor-line = "warning"
 
 [keys.normal]
 C-s = ":w!"
+space."," = "toggle_spellcheck"
 "+" = ":fmt"
-
+# "!" = "!"

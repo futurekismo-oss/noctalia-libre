@@ -1,0 +1,154 @@
+# Zinc configuration
+# Changes take effect immediately. Shell, font family and decorations
+# still require a new window.
+# When new settings ship, Zinc writes an updated reference file to
+# config.new next to this file without changing your config.
+config-version = 11
+
+# Shell
+# Command or binary to run, such as "fish" or "/bin/zsh".
+# Leave empty to read your login shell from /etc/passwd.
+shell = ""
+
+# Run the shell as a login shell by prepending "-" to argv[0].
+login-shell = false
+
+# Window size in character cells (for floating windows; tiling compositors override this)
+# Both Ghostty-style and Foot-style formats are supported:
+# window-width = 80
+# window-height = 24
+# Or combined (columns x rows):
+# window-size = 80x24
+
+# Fonts
+# Font family name or TTF path. Leave empty to use system Nerd Fonts.
+font-family = "Maple Mono NF"
+font-size = 12.0
+
+# Subpixel antialiasing: sharper text on RGB LCD panels. Only applies
+# when background-opacity is 1.0, translucent windows get color fringes.
+font-subpixel = false
+
+# Draw box-drawing lines and Nerd icons with the Nerd Font fallback
+# face instead of the primary font. Off = primary font. Requires a
+# separate Nerd Font fallback; no effect when the primary is Nerd.
+font-nerd-symbols = true
+
+# Text blending: native (default) or linear. Linear is gamma-correct and
+# makes light text on dark backgrounds look brighter and bolder.
+alpha-blending = native
+
+# Padding in pixels
+# Normal window padding.
+padding-x = 10
+padding-y = 10
+
+# Fullscreen and alt-screen padding for terminal apps like Neovim and btop.
+alt-padding-x = 0
+alt-padding-y = 0
+
+# Window decorations
+# Options: auto, none, csd, server.
+# auto uses server decorations on KDE and Sway, and client decorations on GNOME.
+decorations = auto
+
+# Colors (hex format: #RRGGBB)
+background = #191920
+foreground = #cdd6f4
+selection-background = #f5e0dc
+selection-foreground = #191920
+cursor-color = #f5e0dc
+link-color = #f5e0dc
+
+regular0 = #45475a
+regular1 = #f38ba8
+regular2 = #a6e3a1
+regular3 = #f9e2af
+regular4 = #89b4fa
+regular5 = #f5c2e7
+regular6 = #94e2d5
+regular7 = #bac2de
+
+bright0 = #585b70
+bright1 = #f38ba8
+bright2 = #a6e3a1
+bright3 = #f9e2af
+bright4 = #89b4fa
+bright5 = #f5c2e7
+bright6 = #94e2d5
+bright7 = #a6adc8
+
+# Background opacity from 0.0 (transparent) to 1.0 (opaque).
+background-opacity = 0.9
+
+# Cursor
+# Shape options: bar, block, underline.
+cursor-style = bar
+cursor-blink = false
+cursor-thickness = 1.5
+
+# Animation
+# Glide the cursor smoothly to new positions instead of jumping.
+cursor-glide = true
+cursor-glide-ms = 50
+# Overshoot bounce past target cell: 0.0 is smooth glide with no bounce, 1.0 is full bounce.
+cursor-overshoot = 1.0
+# Afterimage trail duration in milliseconds. 0 disables the trail.
+cursor-trail-ms = 10
+# Smooth scroll animation for scrollback jumps.
+smooth-scroll = true
+smooth-scroll-ms = 50
+# Rows scrolled per mouse wheel tick (1 to 100).
+scroll-step = 2
+
+# Selection
+# Set to true to show a 1-cell highlight on a single click before dragging.
+selection-single-cell = false
+
+# Search bar (Ctrl+Shift+F)
+# Show match index numbers on screen.
+find-match-numbers = false
+# Badge digit scale: 1 is small, 2 is medium, 3 is large.
+find-number-scale = 2
+
+# File and directory clicks
+# Command for opening file paths on Ctrl+click.
+# Leave empty to use $EDITOR, then xdg-open.
+# Supports {file}, {line}, and {col} substitutions.
+# Examples:
+# editor-command = "code --goto {file}:{line}:{col}"
+# editor-command = "zed {file}:{line}:{col}"
+editor-command = "hx {file}:{line}:{col}"
+
+# In-terminal editor command executed directly inside the current shell session.
+# Examples:
+# editor-command-terminal = "nvim +{line} {file}"
+# editor-command-terminal = "nano +{line} {file}"
+editor-command-terminal = "hx {file}:{line}:{col}"
+
+# Modifiers for clicking directories: ctrl, shift, ctrl+shift, or off.
+# dir-cd-mod changes directory in the current shell.
+dir-cd-mod = ctrl
+
+# dir-open-mod opens the directory in your graphical file manager.
+dir-open-mod = shift
+
+# Run ls automatically after changing directory with a gesture.
+dir-cd-ls = false
+
+# Session Settings
+# Inherit working directory from the last focused Zinc window for new windows.
+# When false (default), new windows start in your launcher's directory (~).
+session-inherit-cwd = false
+
+# Tabs (Ctrl+Shift+T new, Ctrl+Shift+W close, Ctrl+Tab / Ctrl+Shift+Tab
+# or Ctrl+PageDown/PageUp cycle, Alt+1..9 jump, Ctrl+Shift+N new window)
+# Tab bar visibility: auto (show with 2+ tabs), always, never.
+tab-bar = auto
+# New tabs inherit the active tab's working directory (Ghostty-style).
+tab-inherit-cwd = true
+# Confirm before closing a tab or window with a running command.
+tab-close-confirm = true
+# Alt+1..9 jumps to tabs (9 = last). Off keeps Alt+digit for the shell.
+tab-alt-digits = true
+
