@@ -9,3 +9,4 @@ Also provides configs for:
 - btop
 - helix
 - foot
+- zinc
